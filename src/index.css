@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Hesham AlSharq Normal Traditional';
+  src: local('Hesham AlSharq Normal Traditional'),
+       local('Hesham AlSharq'),
+       local('HeshamAlSharq'),
+       local('Traditional Arabic');
+  font-display: swap;
+}
+
+:root {
+  --font-arabic: 'Hesham AlSharq Normal Traditional', 'Hesham AlSharq', 'Traditional Arabic', 'Amiri', 'Scheherazade New', serif;
+}
+
+[lang="ar"],
+[dir="rtl"],
+.font-arabic,
+.arabic-text {
+  font-family: var(--font-arabic) !important;
+}
+
+@theme {
+  --color-primary: #00666e;
+  --color-primary-container: #00818b;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #f5feff;
+  --color-primary-fixed: #8ff2fd;
+  --color-primary-fixed-dim: #71d5e0;
+  --color-on-primary-fixed-variant: #004f55;
+
+  --color-secondary: #545f6f;
+  --color-secondary-container: #d5e0f3;
+  --color-on-secondary-container: #586373;
+
+  --color-tertiary: #00666d;
+  --color-tertiary-container: #278087;
+  --color-on-tertiary-container: #f5feff;
+  --color-tertiary-fixed: #9ff0f7;
+
+  --color-surface: #f6fafa;
+  --color-surface-dim: #d6dbdb;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f0f4f5;
+  --color-surface-container: #eaefef;
+  --color-surface-container-high: #e5e9e9;
+  --color-surface-container-highest: #dfe3e3;
+  --color-surface-variant: #dfe3e3;
+  --color-on-surface: #181c1d;
+  --color-on-surface-variant: #3e494a;
+  --color-outline-variant: #bdc9ca;
+
+  --font-display: 'Montserrat', var(--font-arabic), sans-serif;
+  --font-body: 'Montserrat', var(--font-arabic), sans-serif;
+  --font-label: 'Baloo 2', var(--font-arabic), cursive, sans-serif;
+}
+
+@layer base {
+  body {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f6fafa;
+    color: #181c1d;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* ========================================== */
+/* DARK MODE OVERRIDES                        */
+/* ========================================== */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0f1719 !important;
+  color: #f0f6f6 !important;
+}
+
+html.dark header,
+html.dark nav {
+  background-color: rgba(15, 23, 25, 0.92) !important;
+  border-color: #243438 !important;
+}
+
+html.dark .bg-white {
+  background-color: #182326 !important;
+  color: #f0f6f6 !important;
+}
+
+html.dark .bg-\[\#f6fafa\] {
+  background-color: #0f1719 !important;
+}
+
+html.dark .bg-\[\#eaefef\] {
+  background-color: #1f2d31 !important;
+}
+
+html.dark .bg-\[\#f3f9f9\] {
+  background-color: #152023 !important;
+}
+
+html.dark .bg-\[\#e5e9e9\] {
+  background-color: #243438 !important;
+}
+
+html.dark .bg-\[\#dfe3e3\] {
+  background-color: #2a3b3f !important;
+}
+
+html.dark .text-\[\#181c1d\] {
+  color: #f0f6f6 !important;
+}
+
+html.dark .text-\[\#3e494a\],
+html.dark .text-\[\#545f6f\],
+html.dark .text-\[\#586373\],
+html.dark .text-[#3e494a],
+html.dark .text-[#545f6f],
+html.dark .text-[#586373] {
+  color: #a0b2b5 !important;
+}
+
+html.dark .border-\[\#dfe3e3\],
+html.dark .border-\[\#bdc9ca\],
+html.dark .border-gray-100 {
+  border-color: #27383c !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #1d2b2e !important;
+  color: #f0f6f6 !important;
+  border-color: #2f4347 !important;
+}
+
+html.dark .bg-blue-50 {
+  background-color: #102436 !important;
+  color: #bae6fd !important;
+}
+
+html.dark .bg-teal-50 {
+  background-color: #0d2729 !important;
+  color: #99f6e4 !important;
+}
+
+html.dark .bg-purple-50 {
+  background-color: #231733 !important;
+  color: #e9d5ff !important;
+}
+
+html.dark .bg-indigo-50 {
+  background-color: #1a1e38 !important;
+  color: #c7d2fe !important;
+}
+
+html.dark .bg-amber-50 {
+  background-color: #291f10 !important;
+  color: #fef08a !important;
+}
+
+.font-label {
+  font-family: 'Baloo 2', cursive, sans-serif;
+}
+
+/* Material symbols filled style helper */
+.ms-fill {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%) skewX(12deg); }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}

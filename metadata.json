@@ -1,0 +1,6 @@
+{
+  "name": "Bout de Ficelle - Leçon Interactive",
+  "description": "Application éducative interactive avec leçons, quiz, mots croisés, texte à trous, assistant IA et tableau de bord enseignant.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
